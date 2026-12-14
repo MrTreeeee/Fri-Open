@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PolarBench · 格译码性能实验</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f6;color:#102e47;margin:0;font:15px system-ui}main{max-width:1120px;margin:auto;padding:28px}header,.row,form{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+b{color:#08796d;letter-spacing:2px}h1{font-size:29px;margin:6px 0}p,small,label{color:#486478}form,section{background:white;border:1px solid #d5e0e8;border-radius:14px;padding:20px;margin-top:18px}form{align-items:end}input,select,button{display:block;width:110px;border:1px solid #cdd9e2;border-radius:7px;padding:9px;font:inherit;margin-top:6px;background:white;color:inherit}#levels{width:274px}button{background:#08796d;color:white;cursor:pointer;border:none}button:disabled{opacity:.5}.row{align-items:stretch}section{flex:1;min-width:0;overflow:auto}h2{font-size:18px;margin:0 0 15px}table{width:100%;text-align:right;font:14px monospace;border-collapse:collapse;white-space:nowrap}td,th{padding:10px 5px;border-bottom:1px solid #edf2f6}th{color:#496478}svg{width:100%}#msg{color:#08796d} @media(max-width:850px){.row{display:block}main{padding:10px}#levels{max-width:75vw}}
+</style>
+<main><header><div><b>POLARBENCH　 /　 01</b><h1>格译码性能实验</h1><small>加性白高斯噪声　·　单位基本体积　·　码率 1/2</small></div><button id="save" disabled>导出 CSV</button></header>
+<form id="config">
+<label>维数 N<select id="dim"><option>4</option><option selected>8</option><option>16</option></select></label>
+<label>每点帧数<input id="count" type="number" min="1" max="20000" required value="5000"></label>
+<label>随机种子<input id="seed" type="number" min="1" max="4294967295" required value="2026"></label>
+<label>噪声标准差 σ（0 至 2，最多 12 点）<input id="levels" required value="0.15, 0.20, 0.25, 0.30, 0.35, 0.40"></label>
+<button id="go">运行实验</button></form>
+<p id="msg" role="status">选择参数后运行实验。</p>
+<div class="row"><section><h2>帧错误率 FER</h2><span style="color:#4266cf">● 整数格</span>　　 <span style="color:#008674">● 极化码构造格</span>
+<svg viewBox="0 0 460 284" id="plot" aria-label="横轴为噪声标准差，纵轴为帧错误率"></svg></section>
+<section><h2>逐点结果</h2><table><thead><tr><th>σ</th><th>整数格 FER</th><th>构造格 FER</th><th>耗时 ms</th></tr></thead><tbody id="data"></tbody></table><p>耗时包含噪声生成与两种译码，不含码本生成及绘图。</p></section></div>
+<p>任一坐标恢复错误即记为错帧。各噪声点复用标准正态样本。结果仅描述格点恢复，不代表密钥率。</p></main>
+<script src="core.js"></script><script src="ui.js"></script></html>
